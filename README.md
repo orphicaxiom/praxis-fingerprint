@@ -2,13 +2,13 @@
 
 An MCP server that fingerprints which site-builder and booking platform a website is using. Takes a URL, returns structured detection results with confidence scores and the specific HTML/header signals that triggered each match.
 
-Built for [Local Praxis](https://localpraxis.com), a custom-software practice for small businesses. Designed to identify operators paying for overlapping SaaS — a CRM-funnel layered on top of a booking widget, two subscriptions doing one job — so they can be replaced with owned tooling.
+Built for [Local Praxis](https://localpraxis.com), a custom-software practice for small businesses. Designed to identify operators paying for overlapping SaaS (a CRM-funnel layered on top of a booking widget, two subscriptions doing one job) so they can be replaced with owned tooling.
 
 ## Why this exists
 
 Generic stack detectors (Wappalyzer and friends) collapse "what is this site running" into a single answer. The pattern this server is built to surface is different: a site can have a **site-builder platform** (WordPress, Wix, GoDaddy) AND a **booking platform** (Checkfront, FareHarbor, Hospitable) at the same time, and the two are fully independent. Detecting them separately, with explicit weighted evidence per signal, is the whole point.
 
-Detection is fully deterministic: a rule library of literal strings and regexes, weighted, with no LLM in the loop. Every result is auditable — the evidence list shows the exact substring that triggered each match.
+Detection is fully deterministic: a rule library of literal strings and regexes, weighted, with no LLM in the loop. Every result is auditable: the evidence list shows the exact substring that triggered each match.
 
 ## Tools
 
@@ -23,7 +23,7 @@ Detection is fully deterministic: a rule library of literal strings and regexes,
 
 **Booking platforms:** Checkfront, FareHarbor, Hospitable, Beds24, BookingKoala, areservation.com.
 
-Adding a new platform is a single dict entry in `rules.py`. Each rule is one positive signal — a literal string or regex — with a weight and a human-readable description.
+Adding a new platform is a single dict entry in `rules.py`. Each rule is one positive signal (a literal string or regex) with a weight and a human-readable description.
 
 ## Example output
 
@@ -68,7 +68,7 @@ If you point the server at an Obsidian vault, `fingerprint(url, write_back_to=<n
 - `platform_scan` ← today's date
 - An entry is appended to the note's `## Activity Log` section
 
-Notes marked `stage: do-not-contact` are refused — the safety rail prevents accidental edits to off-limits records.
+Notes marked `stage: do-not-contact` are refused. The safety rail prevents accidental edits to off-limits records.
 
 ## Installation
 
@@ -124,18 +124,18 @@ export PRAXIS_PROSPECTS_SUBDIR=Prospects
 - 10-second timeout per request
 - 1-second delay between requests in batch mode (configurable)
 - Follows redirects
-- Single attempt per URL — no aggressive retries
+- Single attempt per URL, no aggressive retries
 
 ## Architecture
 
 ```
 src/praxis_fingerprint/
-├── rules.py     # the detection rule library — one dict entry per platform
+├── rules.py     # the detection rule library, one dict entry per platform
 ├── engine.py    # pure detection logic, no MCP, no I/O for `detect()`
 └── server.py    # the MCP layer + optional vault write-back
 ```
 
-`engine.detect(url, html, headers)` is a pure function. It can be imported and used from any context — CLI script, batch processor, future agent — without spinning up an MCP server. The MCP layer wraps it.
+`engine.detect(url, html, headers)` is a pure function. It can be imported and used from any context (CLI script, batch processor, future agent) without spinning up an MCP server. The MCP layer wraps it.
 
 ## Tests
 
@@ -151,4 +151,4 @@ MIT.
 
 ## Author
 
-Built by [Jim Johnson](https://localpraxis.com), Local Praxis. Forward-deployed engineer; previously at Apple, Meta, GoDaddy, and a medical device manufacturer building ISO 13485-compliant software.
+Built by [Jim Johnson](https://localpraxis.com), Local Praxis. Previously at Apple, Meta, GoDaddy, and a medical device manufacturer building ISO 13485-compliant software.

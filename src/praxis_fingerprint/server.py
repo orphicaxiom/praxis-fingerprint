@@ -62,7 +62,7 @@ def _resolve_note(slug_or_name: str) -> Optional[Path]:
     # rglob so we match notes nested under category subdirectories.
     # Skip workspace meta dirs (_recon, _templates, etc.) and OS artifacts
     # (macOS AppleDouble `._foo.md`). The skip check is scoped to path
-    # components BELOW the vault root — directory names above the vault
+    # components BELOW the vault root. Directory names above the vault
     # are not the user's concern.
     needle = slug_or_name.lower()
     for note in PROSPECTS_DIR.rglob("*.md"):
@@ -93,7 +93,7 @@ def _write_back(slug_or_name: str, result_dict: dict[str, Any]) -> dict[str, Any
     with open(path, encoding="utf-8") as f:
         post = frontmatter.load(f)
 
-    # Refuse to write to do-not-contact notes — safety rail enforced for vault writes
+    # Refuse to write to do-not-contact notes (safety rail enforced for vault writes)
     if (post.metadata.get("stage") or "").lower() == "do-not-contact":
         return {
             "error": (
@@ -112,7 +112,7 @@ def _write_back(slug_or_name: str, result_dict: dict[str, Any]) -> dict[str, Any
     post.metadata["platform_scan"] = today
 
     log_line = (
-        f"- {today} — fingerprint scan: "
+        f"- {today} fingerprint scan: "
         f"platform={result_dict.get('platform') or 'none'} "
         f"({result_dict.get('platform_confidence')} conf), "
         f"booking={result_dict.get('booking_platform') or 'none'} "

@@ -6,7 +6,7 @@ HTTP headers, or a script src URL that strongly indicates a specific platform
 or booking system.
 
 Rules are deliberately rule-based, not LLM-based. The point of this server is
-deterministic, auditable detection — when a result lands in the prospect note,
+deterministic, auditable detection. When a result lands in the prospect note,
 the human reviewer needs to be able to verify *why* without re-running the LLM.
 
 Rule design principles
@@ -273,7 +273,7 @@ PLATFORM_RULES: dict[str, list[Rule]] = {
 # ---------------------------------------------------------------------------
 #
 # These are detected SEPARATELY from the site builder. A single site can
-# have both — that's the whole point of the catalog (find the doubles).
+# have both. That's the whole point of the catalog (find the doubles).
 
 BOOKING_PLATFORM_RULES: dict[str, list[Rule]] = {
     # ----- Checkfront -----------------------------------------------------

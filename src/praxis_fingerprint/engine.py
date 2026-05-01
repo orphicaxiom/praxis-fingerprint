@@ -68,7 +68,7 @@ class FingerprintResult:
 
 
 # Confidence threshold below which we mark a result "low-confidence" rather
-# than "confirmed". Tuned conservatively — single-signal matches with weight
+# than "confirmed". Tuned conservatively. Single-signal matches with weight
 # below this threshold are surfaced but flagged.
 CONFIRMED_THRESHOLD = 0.7
 
@@ -152,7 +152,7 @@ def detect(url: str, html: str, headers: Optional[dict[str, str]] = None) -> Fin
     """
     Run all detection rules against an HTML body and headers.
 
-    Pure function — no I/O. Useful for testing with fixture HTML.
+    Pure function. No I/O. Useful for testing with fixture HTML.
 
     Args:
         url: The URL the HTML came from (for the result, not for fetching).
@@ -169,7 +169,7 @@ def detect(url: str, html: str, headers: Optional[dict[str, str]] = None) -> Fin
     )
 
     # Hand-coded detection: no platform matched but body looks like a real
-    # HTML page with local-only stylesheets. Conservative — only fires when
+    # HTML page with local-only stylesheets. Conservative. Only fires when
     # both conditions clearly hold.
     if platform is None and html and len(html) > 500:
         has_local_css = bool(re.search(r'<link[^>]+href=["\'](?!https?://)[^"\']+\.css', html, re.IGNORECASE))
@@ -224,7 +224,7 @@ def fetch_and_detect(
 ) -> FingerprintResult:
     """
     Fetch a URL and run detection. Handles DNS failures, timeouts, and
-    non-2xx responses gracefully — they show up in the result, not as
+    non-2xx responses gracefully. They show up in the result, not as
     exceptions.
     """
     if not url.startswith(("http://", "https://")):

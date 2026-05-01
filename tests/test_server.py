@@ -1,5 +1,5 @@
 """
-Tests for the praxis-fingerprint MCP server layer — specifically the
+Tests for the praxis-fingerprint MCP server layer, specifically the
 write-back path that updates a prospect note's frontmatter.
 
 Uses a temp vault (no live HTTP, no real Obsidian vault required).

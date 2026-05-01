@@ -2,7 +2,7 @@
 Tests for praxis-fingerprint detection engine.
 
 Uses synthetic fixture HTML representing each supported platform
-combination. No live HTTP — these tests must pass in any environment.
+combination. No live HTTP. These tests must pass in any environment.
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ def test_godaddy_no_booking_platform():
 
 
 # ---------------------------------------------------------------------------
-# GoHighLevel + Checkfront (the double-stack case — the whole point)
+# GoHighLevel + Checkfront (the double-stack case, the whole point)
 # ---------------------------------------------------------------------------
 
 
